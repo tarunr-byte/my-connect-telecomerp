@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: my-connect
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:asgi_app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:///./myconnect.db
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: STORAGE_LOCAL_DIR
+        value: ./storage
+      - key: ENABLE_DEMO_QUICK_SWITCH
+        value: "true"
